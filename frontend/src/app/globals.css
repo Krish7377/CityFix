@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F8F9FA;
+    color: #2B3264;
+    font-family: inherit;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+
+  /* ── Buttons ─────────────────────────────── */
+  .btn-primary {
+    @apply text-white font-semibold px-5 py-2.5 rounded-lg
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: #2B3264;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #29524A;
+  }
+
+  .btn-secondary {
+    @apply font-semibold px-5 py-2.5 rounded-lg
+           border transition-colors duration-150;
+    color: #2B3264;
+    background-color: #ffffff;
+    border-color: #C5AFA0;
+  }
+  .btn-secondary:hover {
+    border-color: #859376;
+    color: #29524A;
+  }
+
+  .btn-danger {
+    @apply text-white font-semibold px-5 py-2.5 rounded-lg
+           transition-colors duration-150;
+    background-color: #7f1d1d;
+  }
+  .btn-danger:hover {
+    background-color: #991b1b;
+  }
+
+  /* ── Card ────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl p-6 shadow-sm;
+    border: 1px solid #e8e2de;
+  }
+
+  /* ── Input ───────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-2.5 text-sm rounded-lg
+           bg-white transition;
+    color: #2B3264;
+    border: 1px solid #C5AFA0;
+    outline: none;
+  }
+  .input-field:focus {
+    border-color: #859376;
+    box-shadow: 0 0 0 2px rgba(133, 147, 118, 0.2);
+  }
+  .input-field::placeholder {
+    color: #b8aea8;
+  }
+
+  /* ── Status badges ───────────────────────── */
+  .badge-pending  {
+    background-color: rgba(233, 188, 183, 0.3);
+    color: #7c3a34;
+  }
+  .badge-progress {
+    background-color: rgba(43, 50, 100, 0.1);
+    color: #2B3264;
+  }
+  .badge-resolved {
+    background-color: rgba(41, 82, 74, 0.12);
+    color: #29524A;
+  }
+}
